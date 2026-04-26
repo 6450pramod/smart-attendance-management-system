@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RFID Attendance - SAMS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<body>
+
+<div id="loader">Loading SAMS...</div>
+<div class="wrapper">
+
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="logo">SAMS</div>
+
+<ul>
+<li onclick="location.href='dashboard.html'">Dashboard</li>
+<li onclick="location.href='students.html'">Students</li>
+<li onclick="location.href='qr.html'">QR Attendance</li>
+<li class="active">RFID Attendance</li>
+<li onclick="location.href='face.html'">Face Recognition</li>
+<li onclick="location.href='reports.html'">Reports</li>
+<li onclick="location.href='admin.html'">Admin Panel</li>
+<li onclick="logoutUser()">Logout</li>
+</ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<div class="topbar">
+<div class="page-title">RFID Attendance System</div>
+</div>
+<div class="top-tools">
+<button class="btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+<button class="btn" onclick="location.reload()">🔄 Refresh</button>
+<button class="btn" onclick="location.href='dashboard.html'">🏠 Dashboard</button>
+</div>
+<!-- RFID Input -->
+<div class="card">
+
+<h3 style="margin-bottom:15px;">Scan RFID Card</h3>
+
+<input type="text" id="rfidInput"
+placeholder="Enter RFID Card ID"
+style="width:100%;padding:10px;margin-bottom:10px;">
+
+<button class="btn" onclick="markRFIDAttendance()">Mark Attendance</button>
+
+</div>
+
+<!-- Live Records -->
+<div class="card" style="margin-top:20px;overflow:auto;">
+
+<h3 style="margin-bottom:15px;">RFID Attendance Records</h3>
+
+<table border="1" width="100%" cellpadding="10">
+<thead>
+<tr>
+<th>Card ID</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="rfidBody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+</div>
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+checkLogin();
+loadRFIDHistory();
+</script>
+
+</body>
+</html>

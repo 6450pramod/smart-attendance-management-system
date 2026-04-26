@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Attendance - SAMS</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+<body>
+<body>
+<div id="loader">Loading SAMS...</div>
+<div class="wrapper">
+
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="logo">SAMS</div>
+
+<ul>
+<li onclick="location.href='dashboard.html'">Dashboard</li>
+<li onclick="location.href='students.html'">Students</li>
+<li class="active">QR Attendance</li>
+<li onclick="location.href='rfid.html'">RFID Attendance</li>
+<li onclick="location.href='face.html'">Face Recognition</li>
+<li onclick="location.href='reports.html'">Reports</li>
+<li onclick="location.href='admin.html'">Admin Panel</li>
+<li onclick="logoutUser()">Logout</li>
+</ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<div class="topbar">
+<div class="page-title">QR Attendance System</div>
+</div>
+<div class="top-tools">
+<button class="btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+<button class="btn" onclick="location.reload()">🔄 Refresh</button>
+<button class="btn" onclick="location.href='dashboard.html'">🏠 Dashboard</button>
+</div>
+
+<!-- Generate QR -->
+<div class="card">
+
+<h3 style="margin-bottom:15px;">Generate Student QR</h3>
+
+<input type="text" id="qrRoll"
+placeholder="Enter Roll Number"
+style="width:100%;padding:10px;margin-bottom:10px;">
+
+<button class="btn" onclick="generateQR()">Generate QR</button>
+
+<div id="qrcode" style="margin-top:20px;"></div>
+
+</div>
+
+<!-- Scan Input -->
+<div class="card" style="margin-top:20px;">
+
+<h3 style="margin-bottom:15px;">Scan / Enter Roll Number</h3>
+
+<input type="text" id="scanRoll"
+placeholder="Enter Roll Number"
+style="width:100%;padding:10px;margin-bottom:10px;">
+
+<button class="btn" onclick="markQRAttendance()">Mark Attendance</button>
+
+</div>
+
+<!-- History -->
+<div class="card" style="margin-top:20px;overflow:auto;">
+
+<h3 style="margin-bottom:15px;">Attendance History</h3>
+
+<table border="1" width="100%" cellpadding="10">
+<thead>
+<tr>
+<th>Roll</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="qrBody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+</div>
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+checkLogin();
+loadQRHistory();
+</script>
+
+</body>
+</html>

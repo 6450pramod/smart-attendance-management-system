@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - SAMS</title>
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div id="loader">Loading SAMS...</div>
+
+<div class="wrapper">
+
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="logo">SAMS</div>
+
+<ul>
+<li class="active">🏠 Dashboard</li>
+<li onclick="location.href='students.html'">🎓 Students</li>
+<li onclick="location.href='qr.html'">📱 QR Attendance</li>
+<li onclick="location.href='rfid.html'">💳 RFID Attendance</li>
+<li onclick="location.href='face.html'">📷 Face Recognition</li>
+<li onclick="location.href='reports.html'">📊 Reports</li>
+<li onclick="location.href='admin.html'">⚙ Admin Panel</li>
+<li onclick="logoutUser()">🚪 Logout</li>
+</ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<div class="topbar">
+
+<div class="page-title">Dashboard</div>
+</div>
+<div class="top-tools">
+
+<button class="btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+<button class="btn" onclick="location.reload()">🔄 Refresh</button>
+
+<button class="btn" onclick="location.href='reports.html'">📄 Reports</button>
+
+</div>
+
+<!-- Cards -->
+<div class="cards">
+
+<div class="card">
+<h3>Total Students</h3>
+<p id="totalStudents">0</p>
+</div>
+
+<div class="card">
+<h3>Present Today</h3>
+<p id="presentToday">0</p>
+</div>
+
+<div class="card">
+<h3>Absent Today</h3>
+<p id="absentToday">0</p>
+</div>
+
+<div class="card">
+<h3>Attendance %</h3>
+<p id="attendancePercent">0%</p>
+</div>
+<div class="card">
+<h3>Low Attendance Alert</h3>
+<p id="lowAlert">0 Students</p>
+</div>
+
+<div class="card">
+<h3>Top Performer</h3>
+<p id="topStudent">Loading...</p>
+</div>
+</div>
+
+
+<!-- Chart -->
+<div class="card" style="margin-top:25px;">
+<h3 style="margin-bottom:20px;">Weekly Attendance Report</h3>
+
+<canvas id="attendanceChart"></canvas>
+
+</div>
+
+</div>
+</div>
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+checkLogin();
+loadDashboard();
+loadChart();
+loadSmartAnalytics();
+showAttendanceAlert();
+</script>
+
+</body>
+</html>+

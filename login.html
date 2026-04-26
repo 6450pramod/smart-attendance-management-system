@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMS Login</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+</head>
+<body>
+
+<div style="max-width:400px;margin:100px auto;background:white;padding:30px;border-radius:12px;">
+
+<h1 style="text-align:center;margin-bottom:20px;">Admin Login</h1>
+
+<input type="email" id="email"
+placeholder="Email"
+style="width:100%;padding:10px;margin-bottom:10px;">
+
+<input type="password" id="password"
+placeholder="Password"
+style="width:100%;padding:10px;margin-bottom:10px;">
+
+<button class="btn" style="width:100%;" onclick="firebaseLogin()">
+Login
+</button>
+
+<p id="loginMsg" style="margin-top:15px;text-align:center;color:red;"></p>
+
+</div>
+
+<script type="module" src="js/firebase.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
